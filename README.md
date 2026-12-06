@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website Profil OSIS SMAN 15 Kota Tangerang
 
-## Getting Started
+Website profil resmi **OSIS SMA Negeri 15 Kota Tangerang** yang dibangun sebagai portal informasi, dokumentasi program kerja, pengenalan seksi bidang (Sekbid), serta wadah aspirasi siswa. Dirancang dengan tampilan modern, responsif (desktop & mobile), dan siap di-deploy ke **Vercel**.
 
-First, run the development server:
+---
+
+## ✨ Fitur & Struktur Halaman
+
+Website ini terdiri dari 6 bagian utama yang responsif:
+
+1. **Header & Navigasi** — Navbar sticky dengan logo organisasi, tautan navigasi cepat, tombol CTA *Aspirasi Siswa*, serta menu drawer untuk perangkat mobile.
+2. **Hero Banner** — Bagian pembuka dengan latar belakang bertema navy elegan, headline utama, deskripsi singkat visi OSIS, serta tombol menuju *Program Kerja* dan *Hubungi Kami*.
+3. **Tentang Kami** — Deskripsi peran OSIS SMAN 15 Kota Tangerang, statistik ringkas (*Sekbid Aktif*, *Pengurus OSIS*, *Program Kerja*), dan foto resmi pengurus BPH OSIS.
+4. **Bidang & Seksi (Sekbid)** — Ringkasan 4 pilar divisi kerja yang mencakup Sekbid 1–10 OSIS.
+5. **Program Kerja Unggulan** — Menampilkan kegiatan utama (*MPLS*, *LDKS*, *Pentas Seni & Classmeeting*) dalam format grid di desktop dan carousel *scroll-snap* di mobile.
+6. **Testimoni & Footer Kontak** — Carousel testimoni interaktif, informasi kontak resmi, tautan media sosial, serta modal form **Kirim Aspirasi**.
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+- **[Next.js 16](https://nextjs.org/)** (App Router & Static Generation)
+- **[TypeScript](https://www.typescriptlang.org/)**
+- **[Tailwind CSS v4](https://tailwindcss.com/)**
+- **[Lucide React](https://lucide.dev/)** (Ikon antarmuka)
+
+---
+
+## 🚀 Cara Menjalankan Secara Lokal
+
+Pastikan sudah terpasang **Node.js** (disarankan versi 20+).
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Jalankan server development
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) di browser untuk melihat hasilnya.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Untuk membuat build produksi:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ✏️ Mengubah Konten & Informasi Kontak
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Seluruh teks, angka statistik, daftar program kerja, testimoni, alamat sekolah, nomor kontak, email, dan tautan media sosial tersimpan di satu file terpusat:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/data/siteConfig.ts
+```
 
-## Deploy on Vercel
+Ubah isi `siteConfig.ts` sesuai data resmi terbaru, lalu simpan dan lakukan `git push` untuk memperbarui website.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ☁️ Deploy ke Vercel
+
+1. Push repository ini ke GitHub.
+2. Buka [vercel.com/new](https://vercel.com/new) dan pilih repository ini.
+3. Klik **Deploy** (Next.js terdeteksi otomatis tanpa konfigurasi tambahan).
+
+---
+
+## 📁 Struktur Folder Utama
+
+```text
+├── public/images/          # Aset gambar (foto BPH OSIS, hero, program kerja)
+├── src/
+│   ├── app/
+│   │   ├── globals.css     # Konfigurasi Tailwind & utilitas CSS
+│   │   ├── layout.tsx      # Root layout, font, dan metadata SEO
+│   │   └── page.tsx        # Halaman utama website
+│   ├── components/         # Komponen setiap section (Navbar, Hero, About, dll.)
+│   └── data/
+│       └── siteConfig.ts   # Konfigurasi konten & kontak website
+└── package.json
+```
