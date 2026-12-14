@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
+  --navy-950: #061326;
   --navy-900: #0b213f;
   --navy-800: #0f294d;
   --brand-blue: #2563eb;
@@ -20,23 +21,87 @@
     scroll-behavior: smooth;
   }
 
-  .carousel-track {
-    scroll-behavior: smooth;
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes progressFill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  }
+
+  .animate-progress-bar {
+    transform-origin: left center;
+    animation: progressFill linear forwards;
+  }
+
+  /* Smooth scroll-reveal classes driven by IntersectionObserver */
+  .reveal-on-scroll {
+    opacity: 0;
+    translate: 0 22px;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Native top-layer dialog entry animation */
+  dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.25s ease-out,
+      translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.25s ease-out,
+      display 0.25s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 12px;
+    }
   }
 }
 
-/* Native scroll-snap carousel track */
-.carousel-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  touch-action: manipulation;
-}
-
-.carousel-track::-webkit-scrollbar {
-  display: none;
+/* Subtle corporate architectural grid pattern */
+.bg-corporate-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 /* Accessible focus indicator */
